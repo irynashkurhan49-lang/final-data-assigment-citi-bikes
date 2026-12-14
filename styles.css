@@ -1,0 +1,207 @@
+
+/*********************************************************************
+  YOUR MOBILE/BASE STYLES GO HERE
+*********************************************************************/
+
+/* Apply border-box sizing to all elements - makes width/height calculations easier */
+* {
+    box-sizing: border-box;
+}
+
+/* Set base font size to 16px for consistent em calculations across browsers */
+body,
+html {
+    /* Sets default font-size to 16px, ensuring 1em = 16px; */
+    font-size: 16px;
+    font-family: 'overpass';
+}
+
+/* Make all images responsive - they scale down to fit their container */
+img {
+    width: 100%;
+}
+
+/* Large heading size for main title */
+h1 {
+    font-size: 2em;
+    font-family: 'overpass';
+}
+h2 {
+    font-size: 1.5em;
+    font-family: 'overpass';
+    font-style: italic; 
+    font-weight: 400; /* Normal weight for a more subtle look */
+}
+.byline {
+    font-size: em;
+    font-weight: bold;
+}
+/* Medium heading size with gray color for section headers */
+h3 {
+    font-size: 1.75em;
+    color: gray;
+    font-family: 'overpass';
+}
+
+.dateline {
+    font-size: 1em;
+    color: gray;
+    font-weight:lighter;
+    font-family: 'overpass';
+}
+/* Small heading style for individual tip titles - uppercase and centered */
+h4 {
+    text-transform: uppercase;
+    font-size: 1.3em;
+    text-align: center;
+    font-family: 'overpass';
+}
+
+/* Center align all h3 section headers */
+h3 {
+    text-align: center;
+    font-family: 'overpass';
+}
+
+/* Set readable line spacing and font size for body text and captions */
+figcaption,
+p {
+    line-height: 1.5em;
+    font-size: 1em;
+    font-family: 'overpass';
+}
+
+/* Style horizontal rules as thick gray bars */
+hr {
+    height: 4px;
+    background: gray;
+}
+
+/* Full width containers with padding for mobile layout */
+.container,
+.icon-container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 10px;
+}
+
+/* Full width figures (image containers) centered */
+figure {
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Ensure main images fill their containers */
+.main_img {
+    width: 100%;
+}
+
+/* Style image captions with smaller gray text */
+.head-photo {
+    font-size: .8em;
+    color: gray;
+    margin-left: 15px;
+    font-family: 'overpass';
+    margin-top: 8px;
+}
+
+/* Style images within icon containers - block display, limited size, centered */
+.icon-container img {
+    display: block;
+    max-width: 150px; /* Keeps icons reasonably small */
+    margin: auto; /* Centers the images horizontally */
+}
+
+/* Center the text content under each graphic */
+.graphic-text {
+    margin: auto;
+}
+
+/*********************************************************************
+  YOUR TABLET/DESKTOP STYLES GO HERE
+*********************************************************************/
+@media(min-width: 681px) {
+    /* Any adjustments for tablets and larger go here.
+    Note these styles will be applied to anything 681px or larger -- so tablet AND desktop */
+    
+
+    /* Make intro paragraph very wide for better readability on large screens */
+    p.intro {
+        max-width: 95%;
+    }
+
+    /* Limit main content width and center it on large screens */
+    .container {
+        max-width: 700px;
+    }
+
+    /* Make h3 headings match the width of other content containers */
+    h3 {
+        max-width: 900px;
+        /* margin: 0 auto; Centers the heading */
+    }
+
+    /* Container for the three-column layout - centers the columns as a group */
+    .icon-container {
+        /* use text-align center to center the inline-block elements */
+        text-align: center; /* Centers the inline-block columns within the container */
+        max-width: 900px; /* Matches width of other content */
+        margin: 0 auto; /* Centers the entire container */
+    }
+
+    /* Individual columns in the three-column layout */
+    .graphic {
+        /* Use inline-block for side-by-side layout */
+        display: inline-block; /* Allows elements to sit side by side */
+        width: 25%; /* Each column takes 25% of container width */
+        vertical-align: top; /* Aligns tops of columns (not baselines) */
+        margin: 0 2%; /* Add some spacing between columns */
+        text-align: left; /* Reset text alignment for content inside (overrides center from parent) */
+    }
+
+    /* Add padding around the text content in each graphic column */
+    .graphic-text {
+        padding: 10px;
+    }
+
+}
+
+/*********************************************************************
+  YOUR DESKTOP-ONLY STYLES GO HERE
+*********************************************************************/
+@media (min-width: 900px) {
+
+    /* Keep regular article content narrow and centered */
+    .container:not(.story-header) {
+        max-width: 550px;
+    }
+
+    /* Split-screen header: text half + photo half */
+    .container.story-header {
+        display: flex;
+        flex-direction: row;
+        align-items: center;   /* vertically centers text next to the photo */
+        max-width: none;       /* lets the header span the full width */
+        padding: 0;
+        gap: 0;
+    }
+
+    /* Each side takes exactly 50% */
+    .story-text,
+    .story-header figure {
+        flex: 0 0 50%;
+        width: 50%;
+        margin: 0;
+    }
+
+    /* Breathing room around the headline block */
+    .story-text {
+        padding: 40px 48px;
+    }
+
+    /* Photo fills its half */
+    .story-header .main_img {
+        display: block;
+        width: 100%;
+    }
+}
